@@ -1,22 +1,22 @@
 # Maat Quantitative Trading DRL
 
-### A Kalman-Enhanced Deep Reinforcement Learning Framework for Quantitative Trading
+### A Volume Profile and Deep Reinforcement Learning Framework for Quantitative Trading
 
 <p align="center">
-  <strong>Market Intelligence · State Estimation · Deep Reinforcement Learning · Risk Management</strong>
+  <strong>Volume Profile · State Estimation · Deep Reinforcement Learning · Risk Management</strong>
 </p>
 
 ---
 
 ## Overview
 
-**Maat Quantitative Trading DRL** is an end-to-end quantitative trading research project focused on developing an intelligent and autonomous trading system for financial markets, initially targeting **Gold (XAUUSD)**.
+**Maat Quantitative Trading DRL** is a quantitative trading research project, starting with **Gold (XAUUSD)**. Its aim is a **Deep Reinforcement Learning (DRL)** agent that makes trading decisions according to the **current state of the Volume Profile**, and seeks to be profitable by understanding **market structure and the movement of liquidity**.
 
-The project combines Kalman Filtering, Financial Time Series Analysis, Market Regime Detection, and Deep Reinforcement Learning to estimate dynamic market conditions and develop adaptive trading policies.
+The project is an **exploration before it is a product**. Deep Reinforcement Learning and Volume Profile are its fixed core. Kalman filtering is part of the initial design, PPO is the starting algorithm, and methods, features and parameters may change as the evidence requires.
 
-Instead of relying exclusively on conventional price prediction, the system explores sequential decision-making, enabling an intelligent trading agent to learn when to enter, exit, hold, or avoid market positions through interaction with a custom trading environment.
+The central question:
 
-The initial architecture integrates a Kalman-based state estimation engine with PPO-based Deep Reinforcement Learning, supported by an independent risk management framework and realistic trading simulation.
+> Can a DRL agent that reads market structure through the Volume Profile learn decisions that remain profitable on data it has never seen, within defined risk limits?
 
 > **Project Status:** Under Development 🚧
 
@@ -28,8 +28,9 @@ The primary objectives are:
 
 - Develop a high-performance historical tick data processing infrastructure.
 - Analyze financial market behavior and statistical properties.
+- Explore market structure and liquidity through the Volume Profile.
 - Estimate latent market states using Kalman Filtering.
-- Identify dynamic price boundaries and market conditions.
+- Identify dynamic price boundaries by combining Kalman estimates with Volume Profile zones.
 - Develop market regime detection capabilities.
 - Extract advanced technical and market microstructure features.
 - Build a custom Reinforcement Learning trading environment.
@@ -37,6 +38,18 @@ The primary objectives are:
 - Implement independent risk management mechanisms.
 - Evaluate trading policies under realistic execution conditions.
 - Investigate policy robustness and out-of-sample generalization.
+
+---
+
+## Current Scope
+
+The current work **ends with an out-of-sample backtest and a clear conclusion, even if negative**: what worked, what did not, and why.
+
+| In scope | Later |
+|---|---|
+| 1 to 3 years of gold CFD tick data, Volume Profile, Kalman filtering, DRL agent, risk management, backtesting, MLflow, dashboard, API and Docker | Paper trading, live trading, broker execution, production deployment and live monitoring |
+
+Details: [Objectives](docs/project_objectives.md) · [Scope](docs/project_scope.md) · [Architecture](docs/architecture.md)
 
 ---
 
@@ -54,7 +67,7 @@ The system follows a modular architecture consisting of interconnected component
                 Statistical Analysis
                          |
                          v
-               Kalman State Estimation
+          Volume Profile + Kalman Estimation
                          |
                          v
                 Market Intelligence
@@ -69,23 +82,13 @@ The system follows a modular architecture consisting of interconnected component
                Deep RL Trading Agent
                          |
                          v
-                 Risk Management
+        Risk Management (training & evaluation)
                          |
                          v
-                 Execution Engine
-                         |
-                +--------+--------+
-                |                 |
-                v                 v
-             Backtesting     Paper Trading
-                |                 |
-                +--------+--------+
+          Backtesting & Performance Evaluation
                          |
                          v
-                Performance Evaluation
-                         |
-                         v
-                 Monitoring System
+        Execution Engine & Paper Trading (later)
 ```
 
 ---
@@ -98,7 +101,7 @@ Responsible for collecting, processing, validating, and storing historical marke
 
 Key capabilities:
 
-- MetaTrader 5 historical tick data collection.
+- Gold CFD historical tick data collection (tick volume as a proxy for traded volume).
 - Tick data simulation.
 - High-performance processing using Polars.
 - Parquet-based storage.
@@ -106,6 +109,7 @@ Key capabilities:
 - Duplicate and invalid record detection.
 - Data quality validation.
 - Multi-timeframe OHLCV aggregation.
+- Handling millions of rows: partitioned Parquet, lazy and streaming processing, and state carried across partitions.
 
 Main modules:
 
@@ -114,7 +118,24 @@ Main modules:
 - `src/data/validation.py`
 - `src/data/storage.py`
 
-### 2. Kalman State Estimation
+### 2. Volume Profile
+
+Reads market structure and liquidity from tick data.
+
+Expected capabilities:
+
+- Point of Control (POC) and value area.
+- High and Low Volume Nodes (HVN, LVN).
+- Acceptance and rejection around the value area.
+- Value migration between periods.
+
+The profile window is to be determined through exploration.
+
+Main modules:
+
+- `src/volume_profile/`
+
+### 3. Kalman State Estimation
 
 Estimates the underlying dynamic market state using Kalman-based statistical models.
 
@@ -133,7 +154,7 @@ Main modules:
 - `src/intelligence/state_estimator.py`
 - `src/intelligence/uncertainty.py`
 
-### 3. Market Intelligence
+### 4. Market Intelligence
 
 Transforms market observations and statistical estimates into meaningful market state representations.
 
@@ -151,7 +172,7 @@ Main modules:
 - `src/intelligence/regime_detector.py`
 - `src/intelligence/market_analyzer.py`
 
-### 4. Feature Engineering
+### 5. Feature Engineering
 
 Develops advanced features representing price behavior, volatility, and market microstructure.
 
@@ -163,6 +184,7 @@ Expected capabilities:
 - Bid-ask spread analysis.
 - Tick-based market microstructure features.
 - Kalman-derived features.
+- Volume Profile features.
 - Feature normalization and integration.
 
 Main modules:
@@ -172,7 +194,7 @@ Main modules:
 - `src/features/volatility.py`
 - `src/features/feature_pipeline.py`
 
-### 5. Trading Environment
+### 6. Trading Environment
 
 Provides a custom simulation environment where the RL agent interacts with historical market data.
 
@@ -195,7 +217,7 @@ Main modules:
 - `src/environment/portfolio.py`
 - `src/environment/execution_simulator.py`
 
-### 6. Deep Reinforcement Learning
+### 7. Deep Reinforcement Learning
 
 Develops autonomous trading agents capable of learning trading policies through interaction with the custom environment.
 
@@ -216,7 +238,7 @@ Main modules:
 - `src/agents/recurrent_ppo.py`
 - `src/agents/policy.py`
 
-### 7. Risk Management
+### 8. Risk Management
 
 An independent risk control system responsible for managing portfolio exposure and validating trading decisions.
 
@@ -229,6 +251,8 @@ Expected capabilities:
 - Stop-loss and take-profit controls.
 - Emergency trading halt.
 
+The module is independent of the agent and checks its actions in both training and evaluation. Initial limits, open to revision after experiments: **5% maximum drawdown** and **1% daily loss**.
+
 Main modules:
 
 - `src/risk/risk_manager.py`
@@ -236,7 +260,7 @@ Main modules:
 - `src/risk/drawdown_control.py`
 - `src/risk/exposure_control.py`
 
-### 8. Execution Engine
+### 9. Execution Engine (later, outside the current scope)
 
 Responsible for managing trading orders and connecting the trading system to MetaTrader 5.
 
@@ -255,7 +279,7 @@ Main modules:
 - `src/execution/mt5_executor.py`
 - `src/execution/paper_trading.py`
 
-### 9. Backtesting & Evaluation
+### 10. Backtesting & Evaluation
 
 Evaluates the performance, robustness, and generalization capabilities of trained trading policies.
 
@@ -283,7 +307,7 @@ Main modules:
 - `src/backtesting/`
 - `src/evaluation/`
 
-### 10. Experiment Tracking & Monitoring
+### 11. Experiment Tracking & Monitoring
 
 Provides experiment tracking and monitoring capabilities.
 
@@ -320,14 +344,15 @@ maat_quantitative_trading_drl/
 │   ├── 01_tick_data_eda.ipynb
 │   ├── 02_data_preprocessing.ipynb
 │   ├── 03_kalman_state_estimation.ipynb
-│   ├── 04_market_regime_detection.ipynb
-│   ├── 05_feature_engineering.ipynb
-│   ├── 06_trading_environment.ipynb
-│   ├── 07_baseline_strategies.ipynb
-│   ├── 08_ppo_experiments.ipynb
-│   ├── 09_recurrent_ppo_experiments.ipynb
-│   ├── 10_model_evaluation.ipynb
-│   └── 11_ablation_studies.ipynb
+│   ├── 04_volume_profile_analysis.ipynb
+│   ├── 05_market_regime_detection.ipynb
+│   ├── 06_feature_engineering.ipynb
+│   ├── 07_trading_environment.ipynb
+│   ├── 08_baseline_strategies.ipynb
+│   ├── 09_ppo_experiments.ipynb
+│   ├── 10_recurrent_ppo_experiments.ipynb
+│   ├── 11_model_evaluation.ipynb
+│   └── 12_ablation_studies.ipynb
 │
 ├── src/
 │   ├── data/
@@ -337,6 +362,9 @@ maat_quantitative_trading_drl/
 │   │   ├── processing.py
 │   │   ├── validation.py
 │   │   └── storage.py
+│   │
+│   ├── volume_profile/
+│   │   └── profile.py
 │   │
 │   ├── features/
 │   │   ├── kalman.py
@@ -402,6 +430,7 @@ maat_quantitative_trading_drl/
 │
 ├── configs/
 │   ├── data.yaml
+│   ├── volume_profile.yaml
 │   ├── kalman.yaml
 │   ├── features.yaml
 │   ├── environment.yaml
@@ -424,6 +453,7 @@ maat_quantitative_trading_drl/
 │
 ├── tests/
 │   ├── test_data.py
+│   ├── test_volume_profile.py
 │   ├── test_kalman.py
 │   ├── test_features.py
 │   ├── test_environment.py
@@ -438,7 +468,12 @@ maat_quantitative_trading_drl/
 │   └── run_backtest.py
 │
 ├── docs/
+│   ├── project_objectives.md
+│   ├── project_scope.md
 │   ├── architecture.md
+│   ├── architecture_diagram.png
+│   ├── data_flow_diagram.drawio.png
+│   ├── directory_structure.md
 │   ├── methodology.md
 │   ├── experiments.md
 │   └── risk_management.md
@@ -464,14 +499,15 @@ Research and experimentation are organized into sequential notebooks.
 | 01 | Tick Data Exploratory Data Analysis |
 | 02 | Data Preprocessing |
 | 03 | Kalman State Estimation |
-| 04 | Market Regime Detection |
-| 05 | Feature Engineering |
-| 06 | Trading Environment |
-| 07 | Baseline Trading Strategies |
-| 08 | PPO Experiments |
-| 09 | Recurrent PPO Experiments |
-| 10 | Model Evaluation |
-| 11 | Ablation Studies |
+| 04 | Volume Profile Analysis |
+| 05 | Market Regime Detection |
+| 06 | Feature Engineering |
+| 07 | Trading Environment |
+| 08 | Baseline Trading Strategies |
+| 09 | PPO Experiments |
+| 10 | Recurrent PPO Experiments |
+| 11 | Model Evaluation |
+| 12 | Ablation Studies |
 
 Research notebooks are intended for exploration, visualization, experimentation, and validation.
 
@@ -492,7 +528,7 @@ Reusable and finalized implementations will be maintained within the correspondi
 | Reinforcement Learning | Stable-Baselines3, SB3-Contrib |
 | RL Environment | Gymnasium |
 | Experiment Tracking | MLflow |
-| Financial Data | MetaTrader 5 |
+| Market Data | Gold (XAUUSD) CFD tick data |
 | API Development | FastAPI |
 | Dashboard | Streamlit |
 | Testing | Pytest |
@@ -509,6 +545,7 @@ The `configs/` directory contains YAML-based configuration files for different s
 | Configuration | Responsibility |
 |---|---|
 | `data.yaml` | Data collection and processing |
+| `volume_profile.yaml` | Profile window, price bins and value area |
 | `kalman.yaml` | Kalman filtering parameters |
 | `features.yaml` | Feature engineering settings |
 | `environment.yaml` | Trading environment configuration |
@@ -527,6 +564,7 @@ MLflow is planned as the primary experiment tracking framework.
 Tracked information will include:
 
 - Model hyperparameters.
+- Volume Profile configurations.
 - Kalman configurations.
 - Feature configurations.
 - Reward function parameters.
@@ -547,15 +585,15 @@ The development process is organized into twelve architectural pillars.
 |---|---|---|
 | P01 | System Architecture & Project Setup | In Progress |
 | P02 | Data Engineering & Tick Data Infrastructure | Planned |
-| P03 | Statistical EDA & Financial Market Research | Planned |
+| P03 | Statistical EDA, Volume Profile & Market Research | Planned |
 | P04 | Kalman State Estimation | Planned |
 | P05 | Market Intelligence & Feature Engineering | Planned |
 | P06 | Trading Environment Engineering | Planned |
 | P07 | Deep Reinforcement Learning | Planned |
 | P08 | Risk Management & Portfolio Control | Planned |
 | P09 | Validation, Backtesting & Quantitative Research | Planned |
-| P10 | Execution Engine & Paper Trading | Planned |
-| P11 | Deployment, Monitoring & Dashboard | Planned |
+| P10 | Execution Engine & Paper Trading | Later |
+| P11 | Deployment, Monitoring & Dashboard | Planned (live deployment later) |
 | P12 | Testing, Documentation & Project Release | Planned |
 
 ---
@@ -567,6 +605,7 @@ An important research objective is to investigate the actual contribution of eac
 Planned experiments include:
 
 - PPO with conventional market features.
+- PPO with and without Volume Profile features.
 - PPO with Kalman-derived features.
 - PPO with Market Regime Detection.
 - Recurrent PPO versus standard PPO.
@@ -584,7 +623,7 @@ The objective is to measure whether each component improves generalization, robu
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/maat_quantitative_trading_drl.git
+git clone https://github.com/kareem0088/maat_quantitative_trading_drl.git
 
 cd maat_quantitative_trading_drl
 ```
@@ -644,6 +683,7 @@ pytest tests/ -v
 The testing framework will cover:
 
 - Data collection and processing.
+- Volume Profile computation.
 - Kalman state estimation.
 - Feature engineering.
 - Trading environment behavior.
@@ -676,12 +716,12 @@ The development roadmap prioritizes:
 
 1. Establishing the project architecture.
 2. Building the historical tick data infrastructure.
-3. Conducting financial market statistical research.
+3. Conducting financial market statistical and Volume Profile research.
 4. Developing the Kalman state estimation engine.
 5. Building the market intelligence pipeline.
 6. Implementing the custom RL trading environment.
 7. Training and evaluating Deep RL agents.
-8. Validating the system through historical backtesting and paper trading.
+8. Validating the system through out-of-sample backtesting.
 
 No profitability claims are made at this stage. All trading strategies and learned policies require rigorous historical and out-of-sample validation.
 
@@ -695,6 +735,6 @@ It does not constitute financial or investment advice.
 
 Historical backtesting results do not guarantee future performance. Trading financial instruments, including Gold (XAUUSD), involves substantial financial risk.
 
-Live trading deployment is not part of the initial development scope.
+Paper trading and live trading are not part of the current development scope.
 
 ---
