@@ -630,6 +630,8 @@ cd maat_quantitative_trading_drl
 
 ### 2. Create a Virtual Environment
 
+Python **3.11 to 3.13** is required.
+
 ```bash
 python -m venv .venv
 ```
@@ -656,11 +658,26 @@ pip install --upgrade pip
 pip install -e ".[dev]"
 ```
 
-Alternatively:
+For the exact versions recorded in the lock file, install the pinned export first, then the project itself:
 
 ```bash
-pip install -r requirements.txt
+pip install -r requirements-dev.txt   # or requirements.txt for runtime only
+pip install -e . --no-deps
 ```
+
+With [uv](https://docs.astral.sh/uv/), one command creates `.venv` and installs the locked environment:
+
+```bash
+uv sync --extra dev
+```
+
+Verify the installation:
+
+```bash
+pytest tests/test_environment_setup.py
+```
+
+Dependency groups, version constraints and how to update the lock file are described in [Environment Setup](docs/environment_setup.md).
 
 ### 4. Configure Environment Variables
 
