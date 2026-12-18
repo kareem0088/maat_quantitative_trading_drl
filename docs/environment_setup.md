@@ -44,8 +44,10 @@ This creates `.venv` from `uv.lock` and installs the project in editable mode. R
 Register the environment as a notebook kernel once:
 
 ```bash
-python -m ipykernel install --user --name maat --display-name "Maat (DRL)"
+python -m ipykernel install --user --name maat --display-name "Python (maat)"
 ```
+
+Code style, pre-commit hooks and notebook conventions are described in [Development Guidelines](development_guidelines.md).
 
 ## 3. Verification
 
