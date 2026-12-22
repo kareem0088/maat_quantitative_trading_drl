@@ -474,12 +474,15 @@ maat_quantitative_trading_drl/
 │   ├── architecture_diagram.png
 │   ├── data_flow_diagram.drawio.png
 │   ├── directory_structure.md
+│   ├── environment_setup.md
+│   ├── development_guidelines.md
 │   ├── methodology.md
 │   ├── experiments.md
 │   └── risk_management.md
 │
 ├── .gitignore
 ├── .dockerignore
+├── .pre-commit-config.yaml
 ├── Dockerfile
 ├── docker-compose.yml
 ├── pyproject.toml
@@ -679,7 +682,16 @@ pytest tests/test_environment_setup.py
 
 Dependency groups, version constraints and how to update the lock file are described in [Environment Setup](docs/environment_setup.md).
 
-### 4. Configure Environment Variables
+### 4. Set Up Development Tools
+
+```bash
+pre-commit install            # lint and format automatically before each commit
+python -m ipykernel install --user --name maat --display-name "Python (maat)"
+```
+
+Select the **Python (maat)** kernel in Jupyter. Code style, naming, typing, docstring and notebook conventions are in [Development Guidelines](docs/development_guidelines.md).
+
+### 5. Configure Environment Variables
 
 Create a local `.env` file using `.env.example` as a reference when required.
 
