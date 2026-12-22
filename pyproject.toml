@@ -1,0 +1,93 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "maat-quantitative-trading-drl"
+version = "0.1.0"
+description = "A Volume Profile and Deep Reinforcement Learning framework for quantitative trading, starting with Gold (XAUUSD)."
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+authors = [{ name = "Kareem" }]
+keywords = [
+    "quantitative-trading",
+    "reinforcement-learning",
+    "volume-profile",
+    "kalman-filter",
+    "xauusd",
+]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Office/Business :: Financial :: Investment",
+]
+
+# Runtime dependencies: everything the code under src/ needs to run.
+# Lower bounds are the oldest versions we support, upper bounds stop at the next
+# major release. Exact versions used for experiments are pinned in uv.lock and
+# requirements.txt.
+dependencies = [
+    # Data processing
+    "numpy>=2.0,<3",
+    "polars>=1.0,<2",
+    "pandas>=2.2,<4",
+    "pyarrow>=17.0",
+    # Statistical computing
+    "scipy>=1.13,<2",
+    "statsmodels>=0.14,<0.15",
+    "filterpy>=2.0,<3",
+    # Deep learning
+    "torch>=2.4,<3",
+    # Reinforcement learning
+    "gymnasium>=1.0,<2",
+    "stable-baselines3>=2.4,<3",
+    "sb3-contrib>=2.4,<3",
+    # Experiment tracking
+    "mlflow>=2.16",
+    # Configuration (configs/*.yaml)
+    "pyyaml>=6.0,<7",
+]
+
+[project.optional-dependencies]
+# Development tooling. Install with: pip install -e ".[dev]"
+dev = [
+    "pytest>=8.0,<10",
+    "ruff>=0.6",
+    "jupyter>=1.1,<2",
+    "ipykernel>=6.29,<8",
+    "pre-commit>=3.8,<5",
+]
+
+[project.urls]
+Homepage = "https://github.com/kareem0088/maat_quantitative_trading_drl"
+Repository = "https://github.com/kareem0088/maat_quantitative_trading_drl"
+
+# ---------------------------------------------------------------------------
+# Packaging: `src/` is itself the top-level package, so code imports as
+# `from src.volume_profile import profile` (see docs/directory_structure.md).
+# ---------------------------------------------------------------------------
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src", "src.*"]
+
+# ---------------------------------------------------------------------------
+# Tooling
+# ---------------------------------------------------------------------------
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+# notebooks/ holds empty placeholder files for now, which are not valid JSON.
+# Remove "notebooks" from this list once they have content.
+extend-exclude = ["data", "models", "tracking", "notebooks"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "NPY"]
