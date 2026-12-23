@@ -38,7 +38,7 @@ Root files: `README.md`, `pyproject.toml`, `requirements.txt`, `Dockerfile`, `do
 | `src/tracking/` | MLflow integration | none |
 | `src/api/` | Application interfaces | `tracking`, `evaluation` |
 
-Shared settings are in `src/config.py`, which any module may import. `src/main.py` is the application entry point.
+Shared settings are in `src/config.py` and logging setup in `src/logging_config.py`, which any module may import. `src/main.py` is the application entry point.
 
 ## 3. Avoiding Circular Dependencies
 
@@ -60,4 +60,4 @@ Reusable code moves from notebooks into `src/`.
 * Every folder under `src/` with code has an `__init__.py`.
 * Module and package names are lowercase with underscores.
 * Import through the package: `from src.volume_profile import profile`.
-* Install for development with `pip install -e ".[dev]"`, then run `pytest`. `tests/test_imports.py` imports every module.
+* Install for development with `pip install -e ".[dev]"`, then run `pytest`. `tests/test_package_structure.py` imports every module.

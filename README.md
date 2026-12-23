@@ -49,7 +49,7 @@ The current work **ends with an out-of-sample backtest and a clear conclusion, e
 |---|---|
 | 1 to 3 years of gold CFD tick data, Volume Profile, Kalman filtering, DRL agent, risk management, backtesting, MLflow, dashboard, API and Docker | Paper trading, live trading, broker execution, production deployment and live monitoring |
 
-Details: [Objectives](docs/project_objectives.md) · [Scope](docs/project_scope.md) · [Architecture](docs/architecture.md)
+All documents: [Documentation Index](docs/index.md). Start with [Objectives](docs/project_objectives.md), [Scope](docs/project_scope.md), [Architecture](docs/architecture.md) and [Methodology](docs/methodology.md).
 
 ---
 
@@ -95,6 +95,8 @@ The system follows a modular architecture consisting of interconnected component
 
 ## Core Components
 
+The capabilities and module paths below describe the planned design; only the package skeletons, configuration loading and logging exist today.
+
 ### 1. Data Engineering
 
 Responsible for collecting, processing, validating, and storing historical market data.
@@ -133,7 +135,7 @@ The profile window is to be determined through exploration.
 
 Main modules:
 
-- `src/volume_profile/`
+- `src/volume_profile/profile.py`
 
 ### 3. Kalman State Estimation
 
@@ -251,7 +253,7 @@ Expected capabilities:
 - Stop-loss and take-profit controls.
 - Emergency trading halt.
 
-The module is independent of the agent and checks its actions in both training and evaluation. Initial limits, open to revision after experiments: **5% maximum drawdown** and **1% daily loss**.
+The module is independent of the agent and checks its actions in both training and evaluation. Initial limits, open to revision after experiments: **5% maximum drawdown** and **1% daily loss**. Details: [Risk Management](docs/risk_management.md).
 
 Main modules:
 
@@ -262,11 +264,11 @@ Main modules:
 
 ### 9. Execution Engine (later, outside the current scope)
 
-Responsible for managing trading orders and connecting the trading system to MetaTrader 5.
+Responsible for managing trading orders and connecting the trading system to a broker.
 
 Expected capabilities:
 
-- MT5 integration.
+- Broker integration.
 - Order management.
 - Execution handling.
 - Position synchronization.
@@ -276,7 +278,6 @@ Expected capabilities:
 Main modules:
 
 - `src/execution/order_manager.py`
-- `src/execution/mt5_executor.py`
 - `src/execution/paper_trading.py`
 
 ### 10. Backtesting & Evaluation
@@ -329,167 +330,26 @@ Main modules:
 
 ## Project Structure
 
-The project follows a modular architecture separating research, production code, data infrastructure, experiments, and deployment components.
-
 ```text
 maat_quantitative_trading_drl/
-│
-├── data/
-│   ├── raw/
-│   ├── interim/
-│   ├── processed/
-│   └── external/
-│
-├── notebooks/
-│   ├── 01_tick_data_eda.ipynb
-│   ├── 02_data_preprocessing.ipynb
-│   ├── 03_kalman_state_estimation.ipynb
-│   ├── 04_volume_profile_analysis.ipynb
-│   ├── 05_market_regime_detection.ipynb
-│   ├── 06_feature_engineering.ipynb
-│   ├── 07_trading_environment.ipynb
-│   ├── 08_baseline_strategies.ipynb
-│   ├── 09_ppo_experiments.ipynb
-│   ├── 10_recurrent_ppo_experiments.ipynb
-│   ├── 11_model_evaluation.ipynb
-│   └── 12_ablation_studies.ipynb
-│
-├── src/
-│   ├── data/
-│   │   ├── collectors/
-│   │   │   ├── mt5_collector.py
-│   │   │   └── tick_simulator.py
-│   │   ├── processing.py
-│   │   ├── validation.py
-│   │   └── storage.py
-│   │
-│   ├── volume_profile/
-│   │   └── profile.py
-│   │
-│   ├── features/
-│   │   ├── kalman.py
-│   │   ├── technical.py
-│   │   ├── microstructure.py
-│   │   ├── volatility.py
-│   │   └── feature_pipeline.py
-│   │
-│   ├── intelligence/
-│   │   ├── state_estimator.py
-│   │   ├── regime_detector.py
-│   │   ├── market_analyzer.py
-│   │   └── uncertainty.py
-│   │
-│   ├── environment/
-│   │   ├── trading_env.py
-│   │   ├── observation.py
-│   │   ├── action_space.py
-│   │   ├── portfolio.py
-│   │   └── execution_simulator.py
-│   │
-│   ├── agents/
-│   │   ├── base_agent.py
-│   │   ├── ppo_agent.py
-│   │   ├── recurrent_ppo.py
-│   │   └── policy.py
-│   │
-│   ├── risk/
-│   │   ├── risk_manager.py
-│   │   ├── position_sizing.py
-│   │   ├── drawdown_control.py
-│   │   └── exposure_control.py
-│   │
-│   ├── execution/
-│   │   ├── order_manager.py
-│   │   ├── mt5_executor.py
-│   │   └── paper_trading.py
-│   │
-│   ├── backtesting/
-│   │   ├── backtester.py
-│   │   ├── walk_forward.py
-│   │   └── performance.py
-│   │
-│   ├── evaluation/
-│   │   ├── metrics.py
-│   │   ├── benchmarks.py
-│   │   ├── robustness.py
-│   │   └── ablation.py
-│   │
-│   ├── monitoring/
-│   │   ├── agent_monitor.py
-│   │   └── trading_logger.py
-│   │
-│   ├── tracking/
-│   │   ├── mlflow_setup.py
-│   │   └── experiment_logger.py
-│   │
-│   ├── api/
-│   │   └── main.py
-│   │
-│   ├── config.py
-│   └── main.py
-│
-├── configs/
-│   ├── data.yaml
-│   ├── volume_profile.yaml
-│   ├── kalman.yaml
-│   ├── features.yaml
-│   ├── environment.yaml
-│   ├── ppo.yaml
-│   ├── risk.yaml
-│   └── evaluation.yaml
-│
-├── models/
-│   ├── checkpoints/
-│   ├── policies/
-│   └── artifacts/
-│
-├── experiments/
-├── tracking/
-│
-├── dashboard/
-│   ├── app.py
-│   ├── components/
-│   └── pages/
-│
-├── tests/
-│   ├── test_data.py
-│   ├── test_volume_profile.py
-│   ├── test_kalman.py
-│   ├── test_features.py
-│   ├── test_environment.py
-│   ├── test_risk.py
-│   └── test_execution.py
-│
-├── scripts/
-│   ├── collect_data.py
-│   ├── preprocess_data.py
-│   ├── train_agent.py
-│   ├── evaluate_agent.py
-│   └── run_backtest.py
-│
-├── docs/
-│   ├── project_objectives.md
-│   ├── project_scope.md
-│   ├── architecture.md
-│   ├── architecture_diagram.png
-│   ├── data_flow_diagram.drawio.png
-│   ├── directory_structure.md
-│   ├── environment_setup.md
-│   ├── development_guidelines.md
-│   ├── methodology.md
-│   ├── experiments.md
-│   └── risk_management.md
-│
-├── .gitignore
-├── .dockerignore
-├── .pre-commit-config.yaml
-├── Dockerfile
-├── docker-compose.yml
-├── pyproject.toml
-├── requirements.txt
-├── README.md
-└── LICENSE
+├── configs/       YAML settings, one file per area
+├── dashboard/     Streamlit app (planned)
+├── data/          raw/, interim/, processed/, external/ (not committed)
+├── docs/          Documentation, see docs/index.md
+├── experiments/   Experiment definitions and outputs
+├── models/        checkpoints/, policies/, artifacts/
+├── notebooks/     Numbered research notebooks
+├── scripts/       Command-line entry points (planned)
+├── src/           data, volume_profile, features, intelligence, environment,
+│                  agents, risk, backtesting, evaluation, execution (later),
+│                  monitoring, tracking, api, config.py, logging_config.py
+├── tests/         Automated tests
+├── tracking/      Local MLflow data
+├── pyproject.toml, uv.lock, requirements.txt, requirements-dev.txt
+└── README.md
 ```
+
+Most modules, configuration files and notebooks are still empty placeholders. See [Directory Structure](docs/directory_structure.md) for module responsibilities and [Traceability](docs/traceability.md) for the task that creates each file.
 
 ---
 
@@ -532,11 +392,11 @@ Reusable and finalized implementations will be maintained within the correspondi
 | RL Environment | Gymnasium |
 | Experiment Tracking | MLflow |
 | Market Data | Gold (XAUUSD) CFD tick data |
-| API Development | FastAPI |
-| Dashboard | Streamlit |
+| API Development | FastAPI (planned) |
+| Dashboard | Streamlit (planned) |
 | Testing | Pytest |
 | Code Quality | Ruff |
-| Containerization | Docker |
+| Containerization | Docker (planned) |
 | Version Control | Git, GitHub |
 
 ---
@@ -554,6 +414,7 @@ The `configs/` directory contains YAML-based configuration files for different s
 | `environment.yaml` | Trading environment configuration |
 | `ppo.yaml` | PPO training parameters |
 | `risk.yaml` | Risk management settings |
+| `base.yaml` | Global seed and logging |
 | `evaluation.yaml` | Evaluation and validation settings |
 
 Centralized configuration management allows experiments to be modified without changing the underlying implementation.
@@ -582,22 +443,20 @@ The objective is to maintain reproducible experiments and enable systematic comp
 
 ## Research & Development Roadmap
 
-The development process is organized into twelve architectural pillars.
-
-| Phase | Architecture Pillar | Status |
+| Phase | Name | Status |
 |---|---|---|
 | P01 | System Architecture & Project Setup | In Progress |
-| P02 | Data Engineering & Tick Data Infrastructure | Planned |
-| P03 | Statistical EDA, Volume Profile & Market Research | Planned |
+| P02 | Historical Market Data Preparation | Planned |
+| P03 | Statistical EDA & Financial Market Research | Planned |
 | P04 | Kalman State Estimation | Planned |
-| P05 | Market Intelligence & Feature Engineering | Planned |
+| P05 | Market Intelligence & Feature Engineering (includes Volume Profile) | Planned |
 | P06 | Trading Environment Engineering | Planned |
 | P07 | Deep Reinforcement Learning | Planned |
-| P08 | Risk Management & Portfolio Control | Planned |
-| P09 | Validation, Backtesting & Quantitative Research | Planned |
-| P10 | Execution Engine & Paper Trading | Later |
-| P11 | Deployment, Monitoring & Dashboard | Planned (live deployment later) |
-| P12 | Testing, Documentation & Project Release | Planned |
+| P08 | Risk Management & Execution (execution is later) | Planned |
+| P09 | Validation, Backtesting & Research | Planned |
+| P10 | Deployment, Monitoring & Documentation | Planned (live deployment later) |
+
+Tasks per phase: [Traceability](docs/traceability.md).
 
 ---
 
@@ -691,11 +550,33 @@ python -m ipykernel install --user --name maat --display-name "Python (maat)"
 
 Select the **Python (maat)** kernel in Jupyter. Code style, naming, typing, docstring and notebook conventions are in [Development Guidelines](docs/development_guidelines.md).
 
-### 5. Configure Environment Variables
+### 5. Secrets
 
-Create a local `.env` file using `.env.example` as a reference when required.
+Credentials never go in YAML or Git. Keep them in environment variables or a local `.env` file, which Git ignores.
 
-Never commit credentials, trading account information, or sensitive configuration files.
+---
+
+## Usage
+
+The pipeline is not implemented yet: there are no data, training or backtest commands. What works today:
+
+```bash
+pytest            # run the tests
+ruff check .      # lint
+```
+
+Load the configuration and set up logging:
+
+```python
+from src.config import load_all, set_seed
+from src.logging_config import setup_logging
+
+cfg = load_all()
+set_seed(cfg["base"]["seed"])
+setup_logging(cfg["base"]["logging"]["level"], cfg["base"]["logging"]["directory"])
+```
+
+See [Configuration and Logging](docs/configuration.md) for overrides.
 
 ---
 
