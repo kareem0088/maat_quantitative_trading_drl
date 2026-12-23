@@ -24,7 +24,7 @@ The project is **at its start: architecture and setup**. The order below follows
 | **4. Building the agent** | Trading environment, training and risk management | P06, P07, P08 |
 | **5. Evaluation** | Out-of-sample backtest and conclusion | P09 |
 
-**The current objective ends at step 5.** Paper trading, deployment, monitoring and release (P10 to P12) come later if the results show the approach has merit.
+**The current objective ends at step 5.** Paper trading and execution come later if the results show the approach has merit. The dashboard, API, Docker and final documentation (P10) support the research and do not imply live deployment.
 
 ## 4. What Is Fixed and What Is Open
 

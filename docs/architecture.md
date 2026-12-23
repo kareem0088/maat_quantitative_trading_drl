@@ -12,7 +12,7 @@
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | Data Engineering | Collect, clean, validate and store tick data; build bars | Raw CFD ticks | Validated ticks and bars | `src/data/` | Current |
 | Statistical Analysis | Study distributions, volatility and market behaviour | Data Engineering | Findings that inform design | `notebooks/` | Current |
-| Volume Profile Engine | POC, value area, HVN and LVN from tick volume | Data Engineering | Profile levels and structure | `src/features/volume_profile.py` (proposed) | Current |
+| Volume Profile Engine | POC, value area, HVN and LVN from tick volume | Data Engineering | Profile levels and structure | `src/volume_profile/` | Current |
 | Kalman State Estimation | Latent price, trend and uncertainty | Data Engineering | States, residuals, boundaries | `src/features/kalman.py`, `src/intelligence/` | Current |
 | Market Intelligence | Market state, acceptance or rejection, value migration | Volume Profile, Kalman | Regime and structure signals | `src/intelligence/` | Current |
 | Feature Engineering | Build and normalise the observation | Volume Profile, Kalman, Market Intelligence | Feature vector | `src/features/` | Current |
