@@ -1,0 +1,6 @@
+# Settings shared by the whole project.
+seed: 42
+
+logging:
+  level: INFO
+  directory: logs
