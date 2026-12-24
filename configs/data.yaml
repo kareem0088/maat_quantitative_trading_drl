@@ -1,0 +1,44 @@
+# Historical market data requirements (P02-01). Details: docs/data_requirements.md
+# null means "not decided yet". Do not replace it with a guess.
+
+instrument: XAUUSD
+asset_type: gold_cfd
+granularity: tick
+
+period:
+  min_years: 1
+  max_years: 3
+  policy: max_available # take the longest history available, up to max_years
+
+fields:
+  required: [time, bid, ask, tick_volume]
+  optional: [last, flags]
+
+timestamp:
+  precision: ms
+  storage_timezone: UTC
+  source_timezone: null # must be confirmed before any conversion
+
+tick_volume:
+  definition: null # proposed: tick_count (the sample's volume column is all zero)
+
+quality:
+  status: proposed # not approved yet
+  max_duplicate_row_pct: 0.01 # per monthly partition
+  max_invalid_tick_pct: 0.01 # per monthly partition
+  intraday_gap_log_seconds: 60
+  intraday_gap_incomplete_day_seconds: 300
+  zero_spread_action: flag
+  wide_spread_flag_above: 2.00 # price units
+  monthly_drift_warn_pct: 50 # median spread and ticks per day against the whole period
+  repeated_timestamps_action: keep_source_order
+
+sessions:
+  timezone: null # same as timestamp.source_timezone
+  daily_break: null # observed in the sample: 23:00-01:00 source time, to be confirmed
+  holiday_calendar: null
+
+storage:
+  format: parquet
+  compression: null # to be chosen after measuring
+  partition_by: [year, month]
