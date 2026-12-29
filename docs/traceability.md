@@ -99,7 +99,7 @@ docs/ (see section 4)
 | P01-07 | Configure logging and centralized configuration | todo | `src/config.py`, `src/logging_config.py`, `configs/` | P01-04, P01-05 |
 | P01-08 | Create initial technical documentation | todo | `README.md`, `docs/` | P01-02, P01-03, P01-05 |
 | P02-01 | Define historical market data requirements | todo | `docs/data_requirements.md` | P01-01, P01-02 |
-| P02-02 | Collect and organize historical tick data files | todo | `scripts/collect_data.py`, `src/data/collectors/` | P02-01 |
+| P02-02 | Collect and organize historical 1-second candle files | todo | `scripts/collect_data.py`, `src/data/collectors/` | P02-01 |
 | P02-03 | Inspect source data formats and structure | todo | `notebooks/02_data_preprocessing.ipynb`, `reports/data_formats.md` | P02-02 |
 | P02-04 | Analyze historical data coverage and completeness | todo | `reports/data_coverage.md` | P02-03 |
 | P02-05 | Define data reduction and filtering strategy | todo | `docs/filtering_strategy.md` | P02-04 |
@@ -112,8 +112,8 @@ docs/ (see section 4)
 | P02-12 | Generate historical data quality and processing reports | todo | `reports/data_quality.md` | P02-10 |
 | P02-13 | Implement reproducible data preparation scripts | todo | `scripts/collect_data.py`, `scripts/preprocess_data.py` | P02-06, P02-10, P02-11 |
 | P02-14 | Finalize and validate processed historical dataset | todo | `data/processed/`, `docs/dataset_card.md` | P02-12, P02-13 |
-| P03-01 | Analyze tick frequency and market activity distribution | todo | `notebooks/01_tick_data_eda.ipynb`, `reports/eda/tick_activity.md` | P02-14 |
-| P03-02 | Analyze bid-ask spread distribution | todo | `notebooks/01_tick_data_eda.ipynb`, `reports/eda/spread.md` | P03-01 |
+| P03-01 | Analyze trading activity and volume distribution | todo | `notebooks/01_tick_data_eda.ipynb`, `reports/eda/tick_activity.md` | P02-14 |
+| P03-02 | Analyze intrabar price range and spread assumptions | todo | `notebooks/01_tick_data_eda.ipynb`, `reports/eda/spread.md` | P03-01 |
 | P03-03 | Analyze price returns and statistical properties | todo | `notebooks/01_tick_data_eda.ipynb`, `reports/eda/returns.md` | P03-01 |
 | P03-04 | Investigate volatility clustering and volatility persistence | todo | `notebooks/01_tick_data_eda.ipynb`, `reports/eda/volatility.md` | P03-03 |
 | P03-05 | Analyze intraday and session-based market behavior | todo | `notebooks/01_tick_data_eda.ipynb`, `reports/eda/sessions.md` | P03-01 |
@@ -155,7 +155,7 @@ docs/ (see section 4)
 | P06-04 | Implement trading environment initialization and reset | todo | `src/environment/trading_env.py`, `tests/test_environment.py` | P06-02, P06-03 |
 | P06-05 | Implement market state transition logic | todo | `src/environment/trading_env.py`, `tests/test_environment.py` | P06-04 |
 | P06-06 | Implement position and portfolio state management | todo | `src/environment/portfolio.py`, `tests/test_environment.py` | P06-03 |
-| P06-07 | Implement bid-ask based order execution simulation | todo | `src/environment/execution_simulator.py`, `tests/test_environment.py` | P06-06, P03-02 |
+| P06-07 | Implement order execution simulation with assumed spread | todo | `src/environment/execution_simulator.py`, `tests/test_environment.py` | P06-06, P03-02 |
 | P06-08 | Model spread, commission and slippage | todo | `src/environment/execution_simulator.py`, `configs/environment.yaml`, `tests/test_environment.py` | P06-07, P03-08 |
 | P06-09 | Implement unrealized and realized PnL calculations | todo | `src/environment/portfolio.py`, `tests/test_environment.py` | P06-07 |
 | P06-10 | Design initial reward function | todo | `src/environment/trading_env.py`, `configs/environment.yaml`, `tests/test_environment.py` | P06-09 |

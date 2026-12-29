@@ -1,1 +1,1 @@
-"""Volume Profile engine (POC, value area, HVN, LVN from tick volume)."""
+"""Volume Profile engine (POC, value area, HVN, LVN from traded volume)."""

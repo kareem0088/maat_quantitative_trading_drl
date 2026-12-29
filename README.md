@@ -10,7 +10,7 @@
 
 ## Overview
 
-**Maat Quantitative Trading DRL** is a quantitative trading research project, starting with **Gold (XAUUSD)**. Its aim is a **Deep Reinforcement Learning (DRL)** agent that makes trading decisions according to the **current state of the Volume Profile**, and seeks to be profitable by understanding **market structure and the movement of liquidity**.
+**Maat Quantitative Trading DRL** is a quantitative trading research project, starting with **SOL/USDT (Binance Spot)**. Its aim is a **Deep Reinforcement Learning (DRL)** agent that makes trading decisions according to the **current state of the Volume Profile**, and seeks to be profitable by understanding **market structure and the movement of liquidity**.
 
 The project is an **exploration before it is a product**. Deep Reinforcement Learning and Volume Profile are its fixed core. Kalman filtering is part of the initial design, PPO is the starting algorithm, and methods, features and parameters may change as the evidence requires.
 
@@ -26,7 +26,7 @@ The central question:
 
 The primary objectives are:
 
-- Develop a high-performance historical tick data processing infrastructure.
+- Develop a high-performance historical market data processing infrastructure.
 - Analyze financial market behavior and statistical properties.
 - Explore market structure and liquidity through the Volume Profile.
 - Estimate latent market states using Kalman Filtering.
@@ -47,7 +47,7 @@ The current work **ends with an out-of-sample backtest and a clear conclusion, e
 
 | In scope | Later |
 |---|---|
-| 1 to 3 years of gold CFD tick data, Volume Profile, Kalman filtering, DRL agent, risk management, backtesting, MLflow, dashboard, API and Docker | Paper trading, live trading, broker execution, production deployment and live monitoring |
+| 3 years of SOL/USDT Binance Spot 1-second candles, Volume Profile, Kalman filtering, DRL agent, risk management, backtesting, MLflow, dashboard, API and Docker | Paper trading, live trading, broker execution, production deployment and live monitoring |
 
 All documents: [Documentation Index](docs/index.md). Start with [Objectives](docs/project_objectives.md), [Scope](docs/project_scope.md), [Architecture](docs/architecture.md) and [Methodology](docs/methodology.md).
 
@@ -58,7 +58,7 @@ All documents: [Documentation Index](docs/index.md). Start with [Objectives](doc
 The system follows a modular architecture consisting of interconnected components.
 
 ```text
-                 Historical Tick Data
+                 Historical 1s Candles
                          |
                          v
                  Data Engineering
@@ -103,8 +103,7 @@ Responsible for collecting, processing, validating, and storing historical marke
 
 Key capabilities:
 
-- Gold CFD historical tick data collection (tick volume as a proxy for traded volume).
-- Tick data simulation.
+- SOL/USDT Binance Spot 1-second candles (real traded volume), 3 years in 36 monthly Parquet files.
 - High-performance processing using Polars.
 - Parquet-based storage.
 - Timestamp normalization.
@@ -122,7 +121,7 @@ Main modules:
 
 ### 2. Volume Profile
 
-Reads market structure and liquidity from tick data.
+Reads market structure and liquidity from traded volume.
 
 Expected capabilities:
 
@@ -183,8 +182,8 @@ Expected capabilities:
 - Technical indicators.
 - Momentum and price action features.
 - Volatility features.
-- Bid-ask spread analysis.
-- Tick-based market microstructure features.
+- Intrabar range and trade activity analysis.
+- Market microstructure features (trade count, taker buy volume).
 - Kalman-derived features.
 - Volume Profile features.
 - Feature normalization and integration.
@@ -205,7 +204,7 @@ Expected capabilities:
 - Market observation representation.
 - Trading action management.
 - Position and portfolio management.
-- Bid-ask execution simulation.
+- Execution simulation (assumed spread, no historical bid/ask).
 - Transaction cost modeling.
 - Slippage simulation.
 - Reward calculation.
@@ -359,7 +358,7 @@ Research and experimentation are organized into sequential notebooks.
 
 | Notebook | Research Focus |
 |---|---|
-| 01 | Tick Data Exploratory Data Analysis |
+| 01 | Market Data Exploratory Data Analysis |
 | 02 | Data Preprocessing |
 | 03 | Kalman State Estimation |
 | 04 | Volume Profile Analysis |
@@ -391,7 +390,7 @@ Reusable and finalized implementations will be maintained within the correspondi
 | Reinforcement Learning | Stable-Baselines3, SB3-Contrib |
 | RL Environment | Gymnasium |
 | Experiment Tracking | MLflow |
-| Market Data | Gold (XAUUSD) CFD tick data |
+| Market Data | SOL/USDT Binance Spot 1-second candles |
 | API Development | FastAPI (planned) |
 | Dashboard | Streamlit (planned) |
 | Testing | Pytest |
@@ -625,7 +624,7 @@ The project is currently in its initial architecture and setup stage.
 The development roadmap prioritizes:
 
 1. Establishing the project architecture.
-2. Building the historical tick data infrastructure.
+2. Building the historical market data infrastructure.
 3. Conducting financial market statistical and Volume Profile research.
 4. Developing the Kalman state estimation engine.
 5. Building the market intelligence pipeline.
@@ -643,7 +642,7 @@ This project is developed for educational, research, and quantitative trading sy
 
 It does not constitute financial or investment advice.
 
-Historical backtesting results do not guarantee future performance. Trading financial instruments, including Gold (XAUUSD), involves substantial financial risk.
+Historical backtesting results do not guarantee future performance. Trading financial instruments, including crypto assets such as SOL, involves substantial financial risk.
 
 Paper trading and live trading are not part of the current development scope.
 

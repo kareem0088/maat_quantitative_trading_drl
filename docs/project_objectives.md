@@ -19,7 +19,7 @@ The project is **at its start: architecture and setup**. The order below follows
 | Step | Work | README phases |
 | :--- | :--- | :--- |
 | **1. Setup (current)** | Project architecture and setup | P01 |
-| **2. Data and understanding** | Prepare tick data; study market behaviour and Volume Profile | P02, P03 |
+| **2. Data and understanding** | Prepare 1-second candle data; study market behaviour and Volume Profile | P02, P03 |
 | **3. Reading the market** | Kalman filtering, market state and features | P04, P05 |
 | **4. Building the agent** | Trading environment, training and risk management | P06, P07, P08 |
 | **5. Evaluation** | Out-of-sample backtest and conclusion | P09 |
@@ -31,7 +31,7 @@ The project is **at its start: architecture and setup**. The order below follows
 | Status | Item |
 | :--- | :--- |
 | **Fixed** | Deep Reinforcement Learning and Volume Profile |
-| **Starting point** | Gold (XAUUSD). Other assets may replace or join it. |
+| **Starting point** | SOL/USDT on Binance Spot. Other assets may replace or join it. |
 | **Core, provisionally** | Kalman filtering |
 | **Initial algorithm** | PPO, open to alternatives |
 | **Initial values** | Maximum drawdown 5%, daily loss 1% |
@@ -40,14 +40,14 @@ The project is **at its start: architecture and setup**. The order below follows
 ## 5. Research Objectives
 
 ### 5.1 Understanding Market Structure through the Volume Profile
-Explore historical tick data to learn how the agent can recognise:
+Explore historical 1-second candle data to learn how the agent can recognise:
 
 * **Concentration and void zones:** Point of Control (POC), High and Low Volume Nodes (HVN, LVN).
 * **Acceptance and rejection:** whether price settles outside the value area or returns to it.
 * **Value migration:** how the value area moves between periods.
 * **Market state:** trending, ranging and other regimes that emerge from the data.
 
-**Volume assumption:** the project uses **CFD data** for gold, assumed to be **closely similar to real market data**. Since it generally provides no actual traded volume, **tick volume is used as a proxy**, and Volume Profile findings are read on the understanding that the degree of similarity is an assumption open to verification.
+**Data and volume:** the project uses **SOL/USDT 1-second candles from Binance Spot**, which carry the **traded volume** of that exchange. A candle does not show how volume was spread over its price range, so how it is assigned to price levels is to be determined. SOL/USDT was chosen for data availability and some similarity to the gold market; the similarity is not verified.
 
 **Profile window:** session, rolling, multi-timeframe or another definition, to be chosen through exploration.
 
@@ -60,7 +60,7 @@ Define adaptive current upper and lower boundaries by **combining two views**:
 How the two are combined is itself a research question. Kalman filtering is part of the initial design and will be changed or removed if it does not prove useful.
 
 ### 5.3 Learning Trading Decisions
-* Build a custom trading environment that reflects the observed structure and behaviour, with realistic spreads, costs and execution.
+* Build a custom trading environment that reflects the observed structure and behaviour, with realistic costs and execution. The data has no bid/ask, so the spread is an assumption.
 * Start with **PPO**, and consider Recurrent PPO or other methods as findings require.
 * Decide through experiments what the agent controls: entry, exit and waiting only, or also position size, stop and target.
 
@@ -88,7 +88,7 @@ This objective succeeds when it delivers **a clear conclusion, even if negative*
 
 | Evidence | What is reported |
 | :--- | :--- |
-| **Data quality** | Missing ticks, time gaps, spread anomalies and leakage checks. |
+| **Data quality** | Missing candles, time gaps, price and volume anomalies and leakage checks. |
 | **Estimation stability** | Kalman residuals, numerical stability and sensitivity to noise parameters. |
 | **Training stability** | Behaviour across several random seeds, reward hacking and action collapse. |
 | **Out-of-sample performance** | Net return after costs, Sharpe, Sortino, Calmar, drawdown and risk-limit breaches. |
@@ -98,8 +98,8 @@ Profitability is the ambition of the project. It is measured and reported, but f
 
 ## 9. Open Questions
 
-1. Is tick volume a good enough proxy to reveal useful structure?
+1. Are 1-second candles detailed enough to reveal useful structure?
 2. Which profile window best describes the current market state?
 3. Does Kalman filtering add value beyond the Volume Profile alone?
 4. How much of the decision should the agent own, and how much the risk module?
-5. Do the findings on gold carry over to other assets?
+5. Do the findings on SOL/USDT carry over to other assets, including gold?

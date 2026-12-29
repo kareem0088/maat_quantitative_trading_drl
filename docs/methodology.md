@@ -8,18 +8,18 @@ A Deep Reinforcement Learning agent makes trading decisions from the current sta
 
 ## 2. Data
 
-Gold (XAUUSD) CFD tick data covering 1 to 3 years. CFD data generally has no actual traded volume, so **tick volume is used as a proxy**. That CFD data is closely similar to real market data is an assumption open to verification.
+SOL/USDT 1-second candles from Binance Spot covering 3 years, in 36 monthly Parquet files. Volume is **traded volume** on that exchange. There is no historical bid/ask.
 
 ## 3. Volume Profile: the structural view
 
-Tick volume is aggregated by price to find:
+Traded volume is aggregated by price to find:
 
 * the Point of Control (POC) and value area,
 * High and Low Volume Nodes (HVN, LVN),
 * acceptance or rejection outside the value area,
 * value migration between periods.
 
-To be determined: the profile window (session, rolling, multi-timeframe or other), price bin size and value area share.
+To be determined: the profile window (session, rolling, multi-timeframe or other), price bin size, value area share and how the volume of a candle is assigned to price levels.
 
 ## 4. Kalman filtering: the statistical view
 
@@ -36,11 +36,11 @@ Value area and volume nodes (structural) and Kalman estimates (statistical) toge
 | Observation | Feature vector (Volume Profile, Kalman, market state and other features) plus portfolio state |
 | Action | Discrete action space (task P06-03). Its contents (entry, exit and waiting only, or also size, stop and target) are to be determined |
 | Reward | To be determined |
-| Environment | Simulates fills, spread and costs, and keeps the portfolio |
+| Environment | Simulates fills, assumed spread and costs, and keeps the portfolio |
 | Risk | Approves, reduces or blocks each proposed action, in training and evaluation |
 | Algorithm | PPO first; Recurrent PPO or others as findings require |
 | Episode end | Includes reaching the maximum drawdown limit; other conditions to be determined |
-| Decision frequency | Every tick or at bar close, to be determined |
+| Decision frequency | Every second or at the close of a longer bar, to be determined |
 
 One step: features → agent proposes an action → risk check → environment executes → portfolio update, reward and next observation.
 

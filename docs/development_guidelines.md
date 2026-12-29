@@ -42,7 +42,7 @@ Pick **Python (maat)** as the kernel when opening a notebook.
 | Class | `CapWords` | `TradingEnv`, `RiskManager` |
 | Constant | `UPPER_SNAKE_CASE`; shared ones go in `src/config.py` | `RANDOM_SEED`, `MAX_DRAWDOWN` |
 | Non-public name | one leading underscore | `_build_bins` |
-| Data column | `snake_case`, same name in Polars, pandas and Parquet | `tick_volume`, `poc_price` |
+| Data column | `snake_case`, same name in Polars, pandas and Parquet | `taker_buy_volume`, `poc_price` |
 | Config key | `snake_case`, grouped per file in `configs/` | `daily_loss_limit` |
 | Notebook | `NN_short_topic.ipynb` (two-digit order, lowercase) | `04_volume_profile_analysis.ipynb` |
 | Test | `tests/test_<module>.py`, functions `test_<behaviour>` | `test_value_area_covers_70_percent` |
@@ -77,10 +77,10 @@ Google style, enforced by Ruff's `D` rules (format only).
 
 ```python
 def compute_poc(profile: pl.DataFrame) -> float:
-    """Return the price level with the highest traded tick volume.
+    """Return the price level with the highest traded volume.
 
     Args:
-        profile: Volume Profile with the columns ``price`` and ``tick_volume``.
+        profile: Volume Profile with the columns ``price`` and ``volume``.
 
     Returns:
         The Point of Control price, in the instrument's quote units.

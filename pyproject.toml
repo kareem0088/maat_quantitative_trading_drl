@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "maat-quantitative-trading-drl"
 version = "0.1.0"
-description = "A Volume Profile and Deep Reinforcement Learning framework for quantitative trading, starting with Gold (XAUUSD)."
+description = "A Volume Profile and Deep Reinforcement Learning framework for quantitative trading, starting with SOL/USDT."
 readme = "README.md"
 requires-python = ">=3.11,<3.14"
 authors = [{ name = "Kareem" }]
@@ -14,7 +14,7 @@ keywords = [
     "reinforcement-learning",
     "volume-profile",
     "kalman-filter",
-    "xauusd",
+    "solusdt",
 ]
 classifiers = [
     "Development Status :: 2 - Pre-Alpha",

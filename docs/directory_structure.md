@@ -25,7 +25,7 @@ Root files: `README.md`, `pyproject.toml`, `requirements.txt`, `Dockerfile`, `do
 | Module | Responsibility | May import from |
 | :--- | :--- | :--- |
 | `src/data/` | Collection, processing, validation, storage | none |
-| `src/volume_profile/` | POC, value area, HVN and LVN from tick volume | `data` |
+| `src/volume_profile/` | POC, value area, HVN and LVN from traded volume | `data` |
 | `src/features/` | Kalman filtering and feature engineering, including profile features | `data`, `volume_profile`, `intelligence` |
 | `src/intelligence/` | Market state, regimes, acceptance/rejection, value migration | `data`, `volume_profile`, Kalman in `features` |
 | `src/risk/` | Independent risk checks | none |

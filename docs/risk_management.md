@@ -13,7 +13,9 @@ Risk management is a separate module that can override the agent. It checks ever
 | Maximum drawdown | 5% | Peak equity | Trading stops and all positions are closed; no trading until a manual review. In training, the episode ends. |
 | Daily loss | 1% | Equity at the start of the day, including open positions (realised and unrealised) | No new entries for the rest of the day. |
 
-A day starts at the **gold session open**.
+SOL/USDT trades 24/7, so there is no session open. **Proposed:** a day starts at **00:00 UTC**.
+
+The limits were chosen while the project targeted gold. SOL is more volatile, so they are reviewed after its volatility is measured.
 
 The values are set in `configs/risk.yaml` (`max_drawdown`, `daily_loss_limit`).
 
@@ -23,6 +25,6 @@ Position size, aggregate exposure, trade frequency, cooldown, stop-loss and take
 
 ## 4. To be determined
 
-* The exact clock time and time zone of the session open in the data used.
+* Approval of 00:00 UTC as the start of the day.
 * Whether reaching the daily loss limit also closes open positions.
 * How the manual review after a drawdown halt is handled inside a backtest run.

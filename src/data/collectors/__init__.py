@@ -1,1 +1,1 @@
-"""Historical tick data collectors and simulators."""
+"""Historical 1-second candle loading."""
